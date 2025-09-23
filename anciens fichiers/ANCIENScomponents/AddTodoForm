@@ -1,0 +1,28 @@
+import {useState} from 'react'
+
+const AddTodoForm =({addNewTodo}) => {
+
+    const [addTodo, setAddTodo] = useState('')
+  
+    const handleTodo = (e) => {
+        e.preventDefault() // gestion des cas d'erreur + la page ne se recharge pas après l'event
+        addNewTodo(addTodo)
+        setAddTodo('') // remet la value sur l'écran à jour pour qu'il soit vide
+    }
+
+  return (
+    <form onSubmit={handleTodo}>
+        <div className="card card-body mt-2">
+                <div className="form-group">
+                    <label> Ajouter Todo : </label>
+                    {/* On récupère la value au changement, envoie la cible de l'évènement, càd la value au useState */}
+                    <input className="form-control" value={addTodo} type="text" onChange={(e) => setAddTodo(e.target.value)}/>
+                    <input className="btn btn success" type="submit"/>
+                </div>
+        </div>
+    </form>
+   
+  )
+}
+
+export default AddTodoForm

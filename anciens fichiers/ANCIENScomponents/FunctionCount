@@ -1,0 +1,28 @@
+import {useState, useEffect} from 'react'
+
+function FunctionCount() {
+    // on créé un state et on l'initialise à 0
+    const [count, setCount] = useState(0)
+    const [name, setName] = useState('')
+
+    // useEffect remplace le mounting, updating et unmounting
+    // useEffect (() => { quoi "document.title etc", quand "le count est modifié"})
+    useEffect(() => {
+        console.log('Mise à jour du titre via useEffect')
+
+        // setTimeout(() => {
+             document.title = `Vous avez cliqué ${count} fois`
+        // }, 5000);
+    }, [count])
+  return (
+    <div >
+      <h1>{count}</h1>
+      <input type="text" value={name} onChange={e => setName(e.target.value)}/>
+
+      {/* gestion de l'incrémentation par un clic au bouton */}
+      <button onClick={() => setCount(count + 1)}>Cliquer</button>
+    </div>
+  )
+}
+
+export default FunctionCount

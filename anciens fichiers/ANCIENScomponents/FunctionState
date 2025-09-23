@@ -5,7 +5,7 @@ import { useState } from 'react'
 function FunctionState() {
     const [counter, setCounter] = useState(0)
 
-    console.log(counter)
+    // console.log(counter)
   return (
     <div>
       <p>Function State : {counter}</p>

@@ -1,0 +1,43 @@
+import React, { Component } from 'react'
+
+export class ClassCount extends Component {
+    componentDidMount() {
+        // montage du composant Mounting
+        document.title = `Vous avez cliqué ${this.state.count} fois.`
+        console.log('Je suis dans CDM')
+    }
+
+    // Mise à jour du composant Updating
+    componentDidUpdate(prevProps, prevState) { // s'active en cas de changement d'update
+       if(this.state.count !== prevState.count){
+        console.log('Mise à jour du titre');
+        document.title = `Vous avez cliqué ${this.state.count} fois`
+       }
+    }
+
+    constructor(props) {
+        super(props)
+
+        this.state = {
+            count: 0,
+            name: ''
+        }
+    }
+
+  render() {
+    return (
+      <div>
+        <h1>{this.state.count}</h1>
+        <button onClick={() => this.setState({count : this.state.count + 1})}>Click Me !</button>
+        <input type="text" value={this.state.name} onChange={e => {
+            this.setState({
+                name: e.target.value
+            })
+        }} />
+      </div>
+    )
+  }
+}
+
+export default ClassCount
+
